@@ -99,7 +99,9 @@ runs the integration tests twice: `Tests.OC2` on Orchard Core 2.2.1 and `Tests.O
 both against the library built for 2.2.1. Each test starts a real Orchard Core site in-process on
 a temporary SQLite database.
 
-Releases: push a `vX.Y.Z` tag; the workflow tests, packs and publishes to nuget.org.
+Releases: push a `vX.Y.Z` tag; the workflow tests, packs and publishes to nuget.org through
+[trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) (no API key
+is stored in the repo).
 
 ## License
 
