@@ -15,7 +15,7 @@ using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
 
-namespace Altibiz.OrchardCore.AutosyncRecipes.Tests;
+namespace AltiBiz.OrchardCore.AutosyncRecipes.Tests;
 
 /// <summary>
 /// A real Orchard Core CMS host running in-process on a SQLite database under <see cref="Root"/>.
@@ -71,7 +71,7 @@ public sealed class TestSite : IAsyncDisposable
         builder.WebHost.UseTestServer();
         builder.Logging.ClearProviders();
         builder.Logging.SetMinimumLevel(LogLevel.Warning);
-        builder.Logging.AddFilter("Altibiz", LogLevel.Debug);
+        builder.Logging.AddFilter("AltiBiz", LogLevel.Debug);
         builder.Logging.AddProvider(logs);
 
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>

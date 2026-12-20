@@ -1,4 +1,4 @@
-# Altibiz.OrchardCore.AutosyncRecipes
+# AltiBiz.OrchardCore.AutosyncRecipes
 
 Keep Orchard Core pages in source control and have them deployed with the code.
 
@@ -27,7 +27,7 @@ they are moved into the recipe (or you tell it to).
 ## Install
 
 ```
-dotnet add package Altibiz.OrchardCore.AutosyncRecipes
+dotnet add package AltiBiz.OrchardCore.AutosyncRecipes
 ```
 
 In the web host:
@@ -118,6 +118,13 @@ a temporary SQLite database.
 Releases: push a `vX.Y.Z` tag; the workflow tests, packs and publishes to nuget.org through
 [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) (no API key
 is stored in the repo).
+
+## Upgrading from 1.0.0
+
+2.0.0 renamed the package and namespace from `Altibiz.*` to `AltiBiz.*`. Each tenant's record of
+applied recipes is stored under the old type name, so the first start after upgrading applies
+every autosync recipe once more, as if for the first time. Move any admin edits into the recipes
+before upgrading.
 
 ## License
 

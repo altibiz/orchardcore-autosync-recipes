@@ -1,4 +1,4 @@
-using Altibiz.OrchardCore.AutosyncRecipes;
+using AltiBiz.OrchardCore.AutosyncRecipes;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using OrchardCore.Modules;
 

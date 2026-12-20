@@ -7,13 +7,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>Altibiz.OrchardCore.AutosyncRecipes.Tests</RootNamespace>
+    <RootNamespace>AltiBiz.OrchardCore.AutosyncRecipes.Tests</RootNamespace>
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Shared\**\*.cs" />
-    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\Altibiz.OrchardCore.AutosyncRecipes\Altibiz.OrchardCore.AutosyncRecipes.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\AltiBiz.OrchardCore.AutosyncRecipes\AltiBiz.OrchardCore.AutosyncRecipes.csproj" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />

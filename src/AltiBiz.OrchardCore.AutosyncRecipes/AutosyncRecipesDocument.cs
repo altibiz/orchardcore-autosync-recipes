@@ -1,6 +1,6 @@
 using OrchardCore.Data.Documents;
 
-namespace Altibiz.OrchardCore.AutosyncRecipes;
+namespace AltiBiz.OrchardCore.AutosyncRecipes;
 
 /// <summary>
 /// Per-tenant record of which <c>*.autosync.recipe.json</c> files have been applied.

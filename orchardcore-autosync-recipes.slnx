@@ -1,9 +1,9 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/Altibiz.OrchardCore.AutosyncRecipes/Altibiz.OrchardCore.AutosyncRecipes.csproj" />
+    <Project Path="src/AltiBiz.OrchardCore.AutosyncRecipes/AltiBiz.OrchardCore.AutosyncRecipes.csproj" />
   </Folder>
   <Folder Name="/test/">
-    <Project Path="test/Altibiz.OrchardCore.AutosyncRecipes.Tests.OC2/Altibiz.OrchardCore.AutosyncRecipes.Tests.OC2.csproj" />
-    <Project Path="test/Altibiz.OrchardCore.AutosyncRecipes.Tests.OC3/Altibiz.OrchardCore.AutosyncRecipes.Tests.OC3.csproj" />
+    <Project Path="test/AltiBiz.OrchardCore.AutosyncRecipes.Tests.OC2/AltiBiz.OrchardCore.AutosyncRecipes.Tests.OC2.csproj" />
+    <Project Path="test/AltiBiz.OrchardCore.AutosyncRecipes.Tests.OC3/AltiBiz.OrchardCore.AutosyncRecipes.Tests.OC3.csproj" />
   </Folder>
 </Solution>

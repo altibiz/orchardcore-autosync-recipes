@@ -2,7 +2,7 @@ using Xunit;
 
 [assembly: CollectionBehavior(DisableTestParallelization = true)]
 
-namespace Altibiz.OrchardCore.AutosyncRecipes.Tests;
+namespace AltiBiz.OrchardCore.AutosyncRecipes.Tests;
 
 public sealed class AutosyncRecipesTests : IDisposable
 {

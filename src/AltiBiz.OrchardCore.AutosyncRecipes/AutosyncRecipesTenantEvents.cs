@@ -15,7 +15,7 @@ using OrchardCore.Modules;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
 
-namespace Altibiz.OrchardCore.AutosyncRecipes;
+namespace AltiBiz.OrchardCore.AutosyncRecipes;
 
 /// <summary>
 /// Applies every recipe whose file name ends in <c>.autosync.recipe.json</c> when a tenant starts,
@@ -46,7 +46,7 @@ public sealed class AutosyncRecipesTenantEvents : ModularTenantEvents
     /// <summary>Configuration section, relative to the tenant's <c>OrchardCore</c> section.</summary>
     public const string ConfigSection = "AutosyncRecipes";
 
-    private const string LockKey = "Altibiz.OrchardCore.AutosyncRecipes";
+    private const string LockKey = "AltiBiz.OrchardCore.AutosyncRecipes";
 
     private static readonly JsonDocumentOptions _jsonOptions = new()
     {

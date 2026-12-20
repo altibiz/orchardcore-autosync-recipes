@@ -36,7 +36,7 @@ jobs:
         run: dotnet test -c Release --no-build
 
       - name: Pack
-        run: dotnet pack src/Altibiz.OrchardCore.AutosyncRecipes -c Release --no-build -p:Version=${{ steps.version.outputs.value }} -o out
+        run: dotnet pack src/AltiBiz.OrchardCore.AutosyncRecipes -c Release --no-build -p:Version=${{ steps.version.outputs.value }} -o out
 
       - uses: actions/upload-artifact@v4
         with:
