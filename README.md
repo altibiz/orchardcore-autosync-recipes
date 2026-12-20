@@ -105,6 +105,74 @@ Per tenant, under the usual `OrchardCore` section (`appsettings.json`, environme
 | `OrchardCore:AutosyncRecipes:Enabled` | `true` | `false` turns syncing off. |
 | `OrchardCore:AutosyncRecipes:OverwriteAdminEdits` | `false` | `true` applies changed recipes even over content changed in the admin. |
 
+## FAQ
+
+### Isn't this just a recipe migration?
+
+It's the same idea, a recipe applied to a tenant automatically, but driven by a file-name
+convention and the file's contents rather than by code:
+
+| | Recipe migration (`IRecipeMigrator` in a data migration) | Autosync recipe |
+| --- | --- | --- |
+| To ship a change | Add an `UpdateFromN` method that runs the recipe again | Edit the JSON file |
+| Runs | Once per migration version | Whenever the file's SHA-256 changes |
+| Content edited in the admin | Overwritten | Detected; the recipe is skipped until resolved |
+| Allowed steps | Any | `content` only |
+
+The two complement each other: recipe migrations (or the setup recipe) for content types,
+features and settings, which have to run once and in order; autosync recipes for content that
+keeps changing.
+
+### Recipes can conflict with what's already in the database. How is that handled?
+
+- **Schema, features, settings:** autosync can't change them; a recipe with any step other than
+  `content` is refused.
+- **Item identity:** give every content item a fixed `ContentItemId`, so a changed recipe updates
+  the same items instead of creating new ones.
+- **Admin edits:** after applying a recipe, autosync records the latest version id and modified
+  date (to the tick) of each of its items. If any of them changed by the next time the recipe
+  changes, the recipe is skipped with a warning naming the items. `OverwriteAdminEdits` applies it
+  anyway.
+- **Setup:** nothing is synced while a tenant is being set up, so a setup recipe that imports the
+  same content can't race it.
+- **Several app instances:** a distributed lock lets only one of them sync a tenant at a time.
+
+Known limitations:
+
+- **First sync:** the first time a recipe reaches a tenant there's nothing to compare with, so it
+  replaces whatever its items contain on that tenant. Make sure the recipe matches what's live
+  before the first deploy.
+- **Conflicts block rather than resolve:** someone has to move the edit into the recipe or
+  allow overwriting. Better options (treating edits already copied into the recipe as resolved,
+  per-item application, pulling live content back into the repo) are planned in
+  [#1](https://github.com/altibiz/orchardcore-autosync-recipes/issues/1).
+- **Deletions aren't synced:** removing an item from a recipe leaves it in the database; delete it
+  in the admin too.
+- **One item, one recipe:** if two autosync recipes contain the same content item, they overwrite
+  each other in file-name order, and each will see the other's changes as admin edits. Keep each
+  item in a single recipe.
+
+### Why not let an AI agent edit the site through MCP instead?
+
+MCP servers for Orchard Core (such as the one in
+[CrestApps' AI suite](https://github.com/CrestApps/CrestApps.OrchardCore), or the remote
+management APIs, `pomi` CLI and MCP server proposed in
+[OrchardCore#19877](https://github.com/OrchardCMS/OrchardCore/pull/19877)) let an agent change a
+running site directly. That's a different source of truth:
+
+| | MCP / remote management | Autosync recipes |
+| --- | --- | --- |
+| Source of truth | The live site's database | The repository |
+| Review and history | Whatever the site keeps | Pull requests and git history |
+| Other environments and tenants | The change is made again for each | Every environment and tenant gets it on deploy |
+| What the agent needs | A running site and credentials for it | Only the files |
+| Content types, settings, media | Yes | No, content only |
+
+They work well together: MCP for live changes, content types and editor-driven work; autosync
+for content that belongs with the code. Remote content APIs could also become the "pull" side of
+[#1](https://github.com/altibiz/orchardcore-autosync-recipes/issues/1): read the live content
+and save it as a recipe.
+
 ## Development
 
 ```
