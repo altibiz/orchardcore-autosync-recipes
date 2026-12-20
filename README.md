@@ -8,6 +8,22 @@ changed. Content edited in the admin since the last sync is never silently overw
 
 Works with Orchard Core 2.x and 3.x (the same package is tested against 2.2.1 and 3.0.1).
 
+## Why
+
+We build our sites with AI coding assistants. An assistant works with files: it can write a
+page's content, layout and styles, run the site locally, check the result and change it again in
+minutes, but it can't comfortably click through an admin UI, and changes made there are hard to
+review, repeat or roll back.
+
+With autosync recipes, content is just another file in the repository. The assistant creates and
+edits pages as recipes next to the theme that renders them, tests them on a local site, and the
+change goes live with the next deploy, on every tenant that uses it. Nobody has to open the admin,
+copy content between environments or remember to run a recipe by hand, and every content change
+is reviewed and versioned like code.
+
+The admin stays available for quick edits; autosync notices them and won't overwrite them until
+they are moved into the recipe (or you tell it to).
+
 ## Install
 
 ```
